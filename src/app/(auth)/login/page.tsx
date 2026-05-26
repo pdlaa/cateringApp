@@ -3,12 +3,7 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase-client"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { AlertCircle, ChefHat, Shield, Truck, User, LogIn } from "lucide-react"
+import { AlertCircle, ChefHat, Shield, Truck, User, LogIn, Zap } from "lucide-react"
 import Link from "next/link"
 
 type StaffLevel = "admin" | "owner" | "kurir"
@@ -31,7 +26,6 @@ export default function LoginPage() {
     const password = formData.get("password") as string
 
     try {
-      // 1. Login Auth Supabase
       const { data, error: loginError } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -40,9 +34,7 @@ export default function LoginPage() {
       if (loginError) throw loginError
       if (!data.user) throw new Error("Login gagal, cek email dan password.")
 
-      // 2. Cek Role dan Redirect
       if (activeTab === "staff") {
-        // Jika Staff, cek tabel users untuk dapat level
         const { data: userData, error: userError } = await supabase
           .from("users")
           .select("level")
@@ -58,12 +50,10 @@ export default function LoginPage() {
           throw new Error("Level akun tidak tersedia.")
         }
 
-        // Validasi: Pastikan role yang dipilih sesuai dengan database
         if (userLevel !== selectedRole) {
           throw new Error(`Akun ini terdaftar sebagai ${userLevel.toUpperCase()}, bukan ${selectedRole.toUpperCase()}.`)
         }
 
-        // Redirect sesuai Level
         if (userLevel === "admin") {
           router.push("/admin/paket")
         } else if (userLevel === "owner") {
@@ -72,7 +62,6 @@ export default function LoginPage() {
           router.push("/kurir")
         }
       } else {
-        // Jika Pelanggan, redirect ke Home
         router.push("/")
       }
 
@@ -85,155 +74,211 @@ export default function LoginPage() {
     }
   }
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cream-100 via-cream-100 to-terracotta-50 dark:from-charcoal-900 dark:via-charcoal-900 dark:to-charcoal-800 py-12 px-4">
-      <Card className="w-full max-w-lg shadow-2xl border-0">
-        <CardHeader className="space-y-1 text-center pb-2">
-          <div className="flex justify-center mb-4">
-            <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-colors duration-300 ${
-              activeTab === 'staff' ? 'bg-terracotta-500' : 'bg-primary-500'
-            }`}>
-              {activeTab === 'staff' ? <Shield className="w-8 h-8 text-cream-100" /> : <ChefHat className="w-8 h-8 text-cream-100" />}
-            </div>
-          </div>
-          <CardTitle className="font-display text-3xl font-bold">Selamat Datang</CardTitle>
-          <CardDescription className="text-charcoal-900/70 dark:text-cream-100/70">
-            Login sebagai {activeTab === 'staff' ? 'Staff Internal' : 'Pelanggan'}
-          </CardDescription>
-        </CardHeader>
-        
-        <CardContent>
-          {error && (
-            <Alert variant="destructive" className="mb-4">
-              <AlertCircle className="h-4 w-4" />
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
+  const isStaff = activeTab === "staff"
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            {/* === TAB SWITCHER === */}
-            <div className="flex bg-gray-100 p-1 rounded-lg mb-4">
+  return (
+    <div className="min-h-screen bg-[#FAF6EE] relative flex items-center justify-center px-4 py-12 overflow-hidden">
+      {/* Halftone background */}
+      <div className="absolute inset-0 bg-halftone pointer-events-none opacity-[0.07]" />
+
+      {/* Decorative comic speech bubbles / blobs */}
+      <div className="absolute top-10 left-8 w-24 h-24 bg-[#FED766] border-[3px] border-black rounded-full opacity-60 rotate-12 hidden md:block" />
+      <div className="absolute bottom-16 right-10 w-16 h-16 bg-[#85CDFD] border-[3px] border-black rounded-full opacity-70 -rotate-6 hidden md:block" />
+      <div className="absolute top-1/3 right-6 w-10 h-10 bg-[#C8796B] border-[3px] border-black rounded-full opacity-50 hidden md:block" />
+      <div className="absolute bottom-1/4 left-12 w-12 h-12 bg-[#FED766] border-[3px] border-black rounded-lg rotate-45 opacity-40 hidden md:block" />
+
+      {/* ZAP decoration top-right */}
+      <div className="absolute top-8 right-8 rotate-12 hidden lg:block">
+        <div className="bg-[#FED766] border-[3px] border-black px-3 py-1.5 font-display text-sm uppercase shadow-[3px_3px_0_#000] rotate-3">
+          ✦ eMAKAN ✦
+        </div>
+      </div>
+
+      {/* Main Card */}
+      <div className="relative w-full max-w-md z-10">
+        {/* Offset shadow card (comic panel effect) */}
+        <div className="absolute inset-0 translate-x-[6px] translate-y-[6px] bg-black rounded-2xl" />
+
+        <div className="relative bg-white border-[3px] border-black rounded-2xl overflow-hidden">
+
+          {/* Header Banner */}
+          <div className={`px-8 pt-8 pb-6 transition-colors duration-300 ${isStaff ? "bg-[#C8796B]" : "bg-[#FED766]"}`}>
+            <div className="flex items-center gap-3 mb-3">
+              {/* Icon badge */}
+              <div className="w-14 h-14 bg-white border-[3px] border-black rounded-xl flex items-center justify-center shadow-[3px_3px_0_#000]">
+                {isStaff
+                  ? <Shield className="w-7 h-7 text-[#C8796B]" />
+                  : <ChefHat className="w-7 h-7 text-[#2D5A4A]" />
+                }
+              </div>
+              <div>
+                <div className="font-display text-2xl uppercase leading-none text-black">
+                  {isStaff ? "STAFF LOGIN" : "MASUK"}
+                </div>
+                <div className="text-xs font-bold text-black/70 uppercase tracking-widest mt-0.5">
+                  {isStaff ? "Akses Internal" : "Portal Pelanggan"}
+                </div>
+              </div>
+            </div>
+
+            {/* Tab Switcher */}
+            <div className="flex bg-black/10 border-[2px] border-black/30 rounded-lg p-1 gap-1">
               <button
                 type="button"
                 onClick={() => setActiveTab("pelanggan")}
-                className={`flex-1 py-2 rounded-md text-sm font-medium transition-all ${
-                  activeTab === "pelanggan" 
-                    ? "bg-white text-primary-600 shadow-sm" 
-                    : "text-gray-500 hover:text-gray-700"
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-md text-xs font-extrabold uppercase tracking-wider transition-all ${
+                  activeTab === "pelanggan"
+                    ? "bg-white text-black border-[2px] border-black shadow-[2px_2px_0_#000]"
+                    : "text-black/60 hover:text-black hover:bg-white/30"
                 }`}
               >
-                <User className="w-4 h-4 inline mr-2" /> Pelanggan
+                <User className="w-3.5 h-3.5" />
+                Pelanggan
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("staff")}
-                className={`flex-1 py-2 rounded-md text-sm font-medium transition-all ${
-                  activeTab === "staff" 
-                    ? "bg-white text-terracotta-600 shadow-sm" 
-                    : "text-gray-500 hover:text-gray-700"
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-md text-xs font-extrabold uppercase tracking-wider transition-all ${
+                  activeTab === "staff"
+                    ? "bg-white text-black border-[2px] border-black shadow-[2px_2px_0_#000]"
+                    : "text-black/60 hover:text-black hover:bg-white/30"
                 }`}
               >
-                <Shield className="w-4 h-4 inline mr-2" /> Staff
+                <Shield className="w-3.5 h-3.5" />
+                Staff
               </button>
             </div>
+          </div>
 
-            {/* === ROLE SELECTION (Hanya untuk Staff) === */}
-            {activeTab === "staff" && (
-              <div className="mb-4 p-3 bg-terracotta-50/50 border border-terracotta-200 rounded-lg">
-                <Label className="text-sm font-semibold mb-2 block">Pilih Role:</Label>
-                <div className="grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedRole("admin")}
-                    className={`flex flex-col items-center justify-center p-2 rounded-md border text-xs transition-all ${
-                      selectedRole === "admin"
-                        ? "bg-terracotta-500 text-white border-terracotta-500 shadow-sm"
-                        : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
-                    }`}
-                  >
-                    <Shield className="w-4 h-4 mb-1" />
-                    Admin
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedRole("owner")}
-                    className={`flex flex-col items-center justify-center p-2 rounded-md border text-xs transition-all ${
-                      selectedRole === "owner"
-                        ? "bg-gold-500 text-white border-gold-500 shadow-sm"
-                        : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
-                    }`}
-                  >
-                    <ChefHat className="w-4 h-4 mb-1" />
-                    Owner
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedRole("kurir")}
-                    className={`flex flex-col items-center justify-center p-2 rounded-md border text-xs transition-all ${
-                      selectedRole === "kurir"
-                        ? "bg-primary-600 text-white border-primary-600 shadow-sm"
-                        : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
-                    }`}
-                  >
-                    <Truck className="w-4 h-4 mb-1" />
-                    Kurir
-                  </button>
-                </div>
+          {/* Form Body */}
+          <div className="px-8 py-6">
+
+            {/* Error Message */}
+            {error && (
+              <div className="mb-5 flex items-start gap-2 bg-red-50 border-[2px] border-red-500 rounded-lg px-4 py-3 shadow-[2px_2px_0_#ef4444]">
+                <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                <p className="text-sm font-bold text-red-700">{error}</p>
               </div>
             )}
 
-            {/* Input Fields */}
-            <div className="space-y-3">
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
+            <form onSubmit={handleLogin} className="space-y-5">
+
+              {/* Role Selector — Staff only */}
+              {isStaff && (
+                <div className="space-y-2">
+                  <label className="text-[10px] font-extrabold uppercase tracking-widest text-black/60">
+                    Pilih Role
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(["admin", "owner", "kurir"] as StaffLevel[]).map((role) => {
+                      const icons = {
+                        admin: <Shield className="w-4 h-4" />,
+                        owner: <ChefHat className="w-4 h-4" />,
+                        kurir: <Truck className="w-4 h-4" />,
+                      }
+                      const colors = {
+                        admin: "bg-[#C8796B] text-white border-[#C8796B]",
+                        owner: "bg-[#FED766] text-black border-[#FED766]",
+                        kurir: "bg-[#85CDFD] text-black border-[#85CDFD]",
+                      }
+                      const isSelected = selectedRole === role
+                      return (
+                        <button
+                          key={role}
+                          type="button"
+                          onClick={() => setSelectedRole(role)}
+                          className={`flex flex-col items-center justify-center gap-1 py-2.5 rounded-lg border-[2px] text-xs font-extrabold uppercase transition-all ${
+                            isSelected
+                              ? `${colors[role]} shadow-[2px_2px_0_#000] -translate-y-[1px]`
+                              : "bg-white text-black/50 border-black/20 hover:border-black hover:text-black"
+                          }`}
+                        >
+                          {icons[role]}
+                          {role}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Email Field */}
+              <div className="space-y-1.5">
+                <label htmlFor="email" className="text-[10px] font-extrabold uppercase tracking-widest text-black/60">
+                  Email
+                </label>
+                <input
                   id="email"
                   name="email"
                   type="email"
-                  placeholder={activeTab === 'staff' ? "staff@catering.app" : "nama@email.com"}
+                  placeholder={isStaff ? "staff@catering.app" : "nama@email.com"}
                   required
+                  className="w-full px-4 py-2.5 bg-[#FAF6EE] border-[2.5px] border-black rounded-lg text-sm font-semibold placeholder:text-black/30 focus:outline-none focus:border-[#2D5A4A] focus:shadow-[0_0_0_3px_rgba(45,90,74,0.15)] transition-all"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
+
+              {/* Password Field */}
+              <div className="space-y-1.5">
+                <label htmlFor="password" className="text-[10px] font-extrabold uppercase tracking-widest text-black/60">
+                  Password
+                </label>
+                <input
                   id="password"
                   name="password"
                   type="password"
                   placeholder="••••••••"
                   required
+                  className="w-full px-4 py-2.5 bg-[#FAF6EE] border-[2.5px] border-black rounded-lg text-sm font-semibold placeholder:text-black/30 focus:outline-none focus:border-[#2D5A4A] focus:shadow-[0_0_0_3px_rgba(45,90,74,0.15)] transition-all"
                 />
               </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className={`w-full flex items-center justify-center gap-2 py-3 mt-2 border-[3px] border-black rounded-xl font-display text-lg uppercase tracking-wider transition-all select-none shadow-[4px_4px_0_#000] active:shadow-[1px_1px_0_#000] active:translate-x-[3px] active:translate-y-[3px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0_#000] disabled:opacity-50 disabled:pointer-events-none ${
+                  isStaff
+                    ? "bg-[#C8796B] text-white hover:bg-[#b86a5b]"
+                    : "bg-[#FED766] text-black hover:bg-[#ffe07a]"
+                }`}
+              >
+                {loading ? (
+                  <>
+                    <span className="animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full" />
+                    Memproses...
+                  </>
+                ) : (
+                  <>
+                    <LogIn className="w-5 h-5" />
+                    Masuk sebagai {isStaff ? selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1) : "Pelanggan"}
+                  </>
+                )}
+              </button>
+            </form>
+
+            {/* Divider */}
+            <div className="flex items-center gap-3 my-5">
+              <div className="flex-1 h-[2px] bg-black/10" />
+              <span className="text-[10px] font-extrabold uppercase text-black/30 tracking-widest">atau</span>
+              <div className="flex-1 h-[2px] bg-black/10" />
             </div>
 
-            {/* Tombol Submit */}
-            <Button 
-              type="submit" 
-              className={`w-full mt-4 transition-all ${
-                activeTab === 'pelanggan' 
-                  ? 'bg-primary-500 hover:bg-primary-600' 
-                  : 'bg-terracotta-500 hover:bg-terracotta-600'
-              }`} 
-              disabled={loading}
-            >
-              {loading ? "Loading..." : (
-                <>
-                  <LogIn className="w-4 h-4 mr-2" />
-                  Masuk sebagai {activeTab === 'staff' ? selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1) : 'Pelanggan'}
-                </>
-              )}
-            </Button>
-          </form>
-
-          {/* Link Register */}
-          <div className="mt-6 text-center text-sm">
-            <span className="text-gray-500">Belum punya akun?</span>{" "}
-            <Link href="/register" className="text-primary-500 hover:underline font-medium">
-              Daftar sekarang
-            </Link>
+            {/* Register link */}
+            <div className="text-center">
+              <span className="text-sm font-semibold text-black/50">Belum punya akun?{" "}</span>
+              <Link
+                href="/register"
+                className="text-sm font-extrabold text-[#2D5A4A] underline underline-offset-2 hover:text-[#C8796B] transition-colors uppercase"
+              >
+                Daftar Sekarang →
+              </Link>
+            </div>
           </div>
-        </CardContent>
-      </Card>
+
+          {/* Bottom strip decoration */}
+          <div className={`h-2 ${isStaff ? "bg-[#C8796B]" : "bg-[#FED766]"} border-t-[2px] border-black`} />
+        </div>
+      </div>
     </div>
   )
 }

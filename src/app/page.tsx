@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ChefHat, Clock, Award, ArrowRight, Utensils, Users, Star } from "lucide-react"
+import { ChefHat, Award, ArrowRight, Utensils, Users, Star, Sparkles, MessageCircle, MapPin, Phone, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
@@ -22,6 +22,7 @@ type Paket = {
 export default function HomePage() {
   const [pakets, setPakets] = useState<Paket[]>([])
   const [loading, setLoading] = useState(true)
+  const [activeKategori, setActiveKategori] = useState<string>("Semua")
   const supabase = createClient()
 
   useEffect(() => {
@@ -34,7 +35,6 @@ export default function HomePage() {
         .from("pakets")
         .select("*")
         .order("created_at", { ascending: false })
-        .limit(6)
 
       if (error) throw error
       setPakets(data || [])
@@ -45,258 +45,258 @@ export default function HomePage() {
     }
   }
 
+  const kategoris = ["Semua", "Pernikahan", "Selamatan", "Ulang Tahun", "Studi Tour", "Rapat"]
+
+  const filteredPakets = activeKategori === "Semua" 
+    ? pakets.slice(0, 6) 
+    : pakets.filter(p => p.kategori_enum === activeKategori).slice(0, 6)
+
   return (
-    <div className="relative">
+    <div className="relative min-h-screen bg-[#FAF6EE] text-black overflow-x-hidden">
+      
+      {/* Decorative Halftone Background Overlay */}
+      <div className="absolute inset-0 bg-halftone pointer-events-none opacity-[0.08]" />
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background dengan overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-cream-100 via-cream-100 to-terracotta-50 dark:from-charcoal-900 dark:via-charcoal-900 dark:to-charcoal-800" />
+      <section className="relative min-h-[90vh] flex items-center justify-center pt-8 pb-16 px-4 border-b-4 border-black bg-yellow-100/50">
+        <div className="absolute inset-0 bg-halftone pointer-events-none opacity-[0.06]" />
         
-        {/* Decorative Elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-terracotta-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl" />
+        {/* Floating Comic Badges */}
+        <motion.div 
+          animate={{ rotate: [-2, 2, -2], y: [0, -5, 0] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-12 right-[10%] hidden md:block bg-red-500 text-white font-display text-2xl px-6 py-3 border-4 border-black shadow-comic rotate-6 z-10"
+        >
+          MAKANAN LEZAT!
+        </motion.div>
+        
+        <motion.div 
+          animate={{ rotate: [4, -4, 4], y: [0, 8, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+          className="absolute bottom-16 left-[5%] hidden md:block bg-sky-400 text-black font-display text-xl px-5 py-2.5 border-4 border-black shadow-comic -rotate-6 z-10"
+        >
+          100% HIGIENIS!
+        </motion.div>
 
-        <div className="container relative z-10 mx-auto px-4 md:px-6 py-20">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
+        <div className="container mx-auto max-w-7xl z-10 mt-6">
+          <div className="grid md:grid-cols-12 gap-8 items-center">
+            
+            {/* Left Comic Text Box */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -60 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="md:col-span-7 space-y-6"
             >
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta-500/10 text-terracotta-600 dark:text-terracotta-400 text-sm font-medium mb-6"
-              >
-                <ChefHat className="w-4 h-4" />
-                Premium Catering Service
-              </motion.div>
-
-              <h1 className="font-display text-5xl md:text-7xl font-bold text-charcoal-900 dark:text-cream-100 leading-tight mb-6">
-                Rasa{" "}
-                <span className="text-gradient">Autentik</span>{" "}
-                untuk Momen Spesial
-              </h1>
-
-              <p className="text-lg md:text-xl text-charcoal-900/70 dark:text-cream-100/70 mb-8 leading-relaxed tracking-wide">
-                Nikmati hidangan berkualitas premium dengan cita rasa nusantara yang autentik. 
-                Siap menghiasi acara pernikahan, rapat, hingga ulang tahun Anda.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button 
-                  size="lg"
-                  asChild
-                  className="bg-primary-500 hover:bg-primary-600 text-cream-100 text-base px-8"
-                >
-                  <Link href="#menu" className="flex items-center gap-2">
-                    Lihat Menu
-                    <ArrowRight className="w-5 h-5" />
-                  </Link>
-                </Button>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  asChild
-                  className="border-2 border-charcoal-900/20 hover:bg-charcoal-900/5 text-base"
-                >
-                  <Link href="/tentang">Pelajari Lebih</Link>
-                </Button>
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 border-3 border-black bg-[#C8796B] text-white font-bold rounded-lg shadow-comic-sm -rotate-1">
+                <ChefHat className="w-5 h-5" />
+                <span>eMAKAN CATERING ONLINE</span>
               </div>
 
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-charcoal-900/10">
-                {[
-                  { icon: Award, value: "10+", label: "Tahun Pengalaman" },
-                  { icon: ChefHat, value: "5000+", label: "Acara Tersaji" },
-                  { icon: Clock, value: "24/7", label: "Layanan" },
-                ].map((stat, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + index * 0.1 }}
-                    className="text-center md:text-left"
-                  >
-                    <stat.icon className="w-6 h-6 mx-auto md:mx-0 mb-2 text-terracotta-500" />
-                    <div className="font-display text-2xl md:text-3xl font-bold text-charcoal-900 dark:text-cream-100">
-                      {stat.value}
-                    </div>
-                    <div className="text-sm text-charcoal-900/60 dark:text-cream-100/60">
-                      {stat.label}
-                    </div>
-                  </motion.div>
-                ))}
+              {/* Main Slogan with Comic Impact */}
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-none tracking-tight">
+                RASA <span className="inline-block px-3 py-1 bg-red-500 text-white border-4 border-black shadow-comic rotate-[-2deg] my-1">BOOM!</span>{" "}
+                UNTUK MOMEN SPESIAL!
+              </h1>
+
+              {/* Description */}
+              <p className="text-lg md:text-xl font-medium text-black/80 leading-relaxed border-l-4 border-black pl-4">
+                Nikmati sajian catering berkualitas premium bergaya komik yang seru! Cita rasa nusantara yang autentik, siap meramaikan pernikahan, rapat kantor, hingga selamatan keluarga.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link 
+                  href="#menu" 
+                  className="comic-btn-primary px-8 py-3.5 text-base flex items-center gap-2"
+                >
+                  Lihat Menu
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                <Link 
+                  href="/login" 
+                  className="comic-btn-outline px-8 py-3.5 text-base flex items-center justify-center"
+                >
+                  Pesan Sekarang
+                </Link>
+              </div>
+
+              {/* Badges strip */}
+              <div className="flex items-center gap-6 pt-6 flex-wrap">
+                <div className="flex items-center gap-2 bg-white px-3 py-1.5 border-2 border-black rounded shadow-comic-sm">
+                  <Award className="w-5 h-5 text-yellow-500" />
+                  <span className="font-bold text-sm">Rating 4.9/5</span>
+                </div>
+                <div className="flex items-center gap-2 bg-white px-3 py-1.5 border-2 border-black rounded shadow-comic-sm">
+                  <Users className="w-5 h-5 text-sky-500" />
+                  <span className="font-bold text-sm">5000+ Acara</span>
+                </div>
               </div>
             </motion.div>
 
-            {/* Right Content - Image/Visual */}
+            {/* Right Side - Hero Comic Panel Graphic */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative hidden md:block"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="md:col-span-5 relative hidden md:block"
             >
-              <div className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl">
-                {/* Placeholder untuk gambar hero */}
-                <div className="absolute inset-0 bg-gradient-to-br from-terracotta-500 to-gold-500" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <ChefHat className="w-32 h-32 text-white/50" />
+              {/* Comic Panel Container */}
+              <div className="relative border-4 border-black rounded-2xl bg-white p-4 shadow-comic overflow-hidden rotate-2 max-w-sm mx-auto">
+                <div className="absolute inset-0 bg-halftone pointer-events-none opacity-[0.06]" />
+                
+                {/* Comic Header bar */}
+                <div className="bg-black text-white py-1 px-3 text-xs font-bold uppercase tracking-wider text-center rounded mb-3">
+                  PANEL #1: KETIKA RASA LAPAR MENYERANG!
+                </div>
+
+                <div className="aspect-[4/5] bg-[#FED766] border-3 border-black rounded-lg relative overflow-hidden flex flex-col justify-between p-4">
+                  <div className="absolute inset-0 bg-halftone pointer-events-none opacity-[0.1]" />
+                  
+                  {/* Speech bubble */}
+                  <div className="bg-white border-3 border-black p-3 rounded-2xl shadow-comic-sm max-w-[85%] self-start relative -rotate-3 mt-2">
+                    <div className="font-display text-black text-lg leading-tight">MAU MAKAN CATERING YANG SERU?</div>
+                    <div className="absolute bottom-[-12px] left-4 w-0 h-0 border-x-[8px] border-x-transparent border-t-[12px] border-t-black" />
+                    <div className="absolute bottom-[-9px] left-[17px] w-0 h-0 border-x-[6px] border-x-transparent border-t-[10px] border-t-white" />
+                  </div>
+
+                  <div className="text-8xl self-center my-6">🍲</div>
+
+                  {/* Speech bubble 2 */}
+                  <div className="bg-red-500 text-white border-3 border-black p-3 rounded-2xl shadow-comic-sm max-w-[85%] self-end relative rotate-3 mb-2">
+                    <div className="font-display text-white text-xl leading-none">ORDER eMAKAN SAJA!</div>
+                    <div className="absolute top-[-12px] right-4 w-0 h-0 border-x-[8px] border-x-transparent border-b-[12px] border-b-black" />
+                    <div className="absolute top-[-9px] right-[17px] w-0 h-0 border-x-[6px] border-x-transparent border-b-[10px] border-b-red-500" />
+                  </div>
                 </div>
               </div>
-              
-              {/* Floating Badge */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-6 -left-6 bg-white dark:bg-charcoal-800 rounded-2xl p-6 shadow-xl"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center">
-                    <Award className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <div className="font-display font-bold text-charcoal-900 dark:text-cream-100">
-                      Terpercaya
-                    </div>
-                    <div className="text-sm text-charcoal-900/60 dark:text-cream-100/60">
-                      Rating 4.9/5
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+
+              {/* Offset decorative comic frame */}
+              <div className="absolute -inset-2 border-4 border-black rounded-2xl pointer-events-none -rotate-2 -z-10" />
             </motion.div>
+
           </div>
         </div>
       </section>
 
-      {/* Menu Paket Section - NEW! */}
-      <section id="menu" className="py-20 md:py-32 bg-gradient-to-b from-white to-cream-50 dark:from-charcoal-800 dark:to-charcoal-900">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <Badge className="mb-4 bg-terracotta-500/10 text-terracotta-600 dark:text-terracotta-400 hover:bg-terracotta-500/20">
-              <Utensils className="w-3 h-3 mr-1" />
-              Menu Kami
-            </Badge>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-charcoal-900 dark:text-cream-100 mb-4">
-              Paket Catering Terbaik
-            </h2>
-            <p className="text-lg text-charcoal-900/70 dark:text-cream-100/70 max-w-2xl mx-auto">
-              Pilih paket yang sesuai dengan kebutuhan acara Anda. Semua paket menggunakan bahan berkualitas premium.
+      {/* Comic Panels Menu Section */}
+      <section id="menu" className="py-20 border-b-4 border-black bg-white">
+        <div className="container mx-auto px-4 max-w-7xl">
+          
+          <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <div className="inline-block bg-[#85CDFD] text-black font-bold px-4 py-2 border-3 border-black rounded-lg shadow-comic-sm -rotate-1">
+              <Utensils className="w-5 h-5 inline mr-2" />
+              MENU TERSEDIA
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl">PAKET CATERING PILIHAN</h2>
+            <p className="text-base font-semibold text-black/70">
+              Pilih paket catering yang pas untuk kebutuhan acaramu! Semua dimasak segar dengan resep autentik nusantara.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Loading State */}
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            {kategoris.map((kat) => (
+              <button
+                key={kat}
+                onClick={() => setActiveKategori(kat)}
+                className={`px-5 py-2 text-sm font-bold uppercase rounded-lg border-3 border-black transition-all ${
+                  activeKategori === kat
+                    ? "bg-[#FED766] text-black shadow-comic-sm translate-y-[-2px]"
+                    : "bg-white text-black hover:bg-yellow-50 active:translate-y-[1px]"
+                }`}
+              >
+                {kat}
+              </button>
+            ))}
+          </div>
+
+          {/* Loading state */}
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="animate-pulse bg-white dark:bg-charcoal-800 rounded-2xl overflow-hidden shadow-lg">
-                  <div className="h-48 bg-gray-300 dark:bg-gray-700" />
-                  <div className="p-6 space-y-3">
-                    <div className="h-6 bg-gray-300 dark:bg-gray-700 rounded w-3/4" />
-                    <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-1/2" />
-                    <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full" />
-                  </div>
+                <div key={i} className="comic-card p-4 animate-pulse bg-white space-y-4">
+                  <div className="h-48 bg-gray-200 border-2 border-black rounded-lg" />
+                  <div className="h-6 bg-gray-200 border-2 border-black rounded w-3/4" />
+                  <div className="h-4 bg-gray-200 border border-black rounded w-1/2" />
+                  <div className="h-10 bg-gray-200 border-2 border-black rounded w-full" />
                 </div>
               ))}
             </div>
-          ) : pakets.length === 0 ? (
-            /* Empty State */
-            <div className="text-center py-16">
-              <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-                <Utensils className="w-12 h-12 text-gray-400" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                Belum Ada Paket
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
-                Paket catering akan segera hadir. Stay tuned!
-              </p>
+          ) : filteredPakets.length === 0 ? (
+            <div className="comic-card p-12 text-center max-w-lg mx-auto bg-yellow-50">
+              <div className="text-6xl mb-4">🍽️</div>
+              <h3 className="font-display text-2xl mb-2">PAKET BELUM TERSEDIA</h3>
+              <p className="font-semibold text-black/60 mb-6">Kategori paket ini belum memiliki menu. Silakan periksa kembali beberapa saat lagi!</p>
+              <Button onClick={() => setActiveKategori("Semua")} className="comic-btn-primary px-6 py-2">Lihat Semua Menu</Button>
             </div>
           ) : (
-            /* Paket Cards */
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {pakets.map((paket, index) => (
+              {filteredPakets.map((paket, index) => (
                 <motion.div
                   key={paket.id}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ y: -8 }}
-                  className="group bg-white dark:bg-charcoal-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700"
+                  transition={{ delay: index * 0.05 }}
+                  className="comic-card comic-card-hover flex flex-col justify-between h-full bg-white relative overflow-hidden group"
                 >
-                  {/* Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    {paket.foto1 ? (
-                      <img 
-                        src={paket.foto1} 
-                        alt={paket.nama_paket}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-terracotta-500 to-gold-500 flex items-center justify-center">
-                        <ChefHat className="w-16 h-16 text-white/50" />
-                      </div>
-                    )}
-                    <div className="absolute top-4 right-4">
-                      <Badge className="bg-white/90 dark:bg-charcoal-900/90 text-charcoal-900 dark:text-white backdrop-blur-sm">
+                  <div className="p-4">
+                    {/* Comic border photo box */}
+                    <div className="relative h-48 border-3 border-black rounded-lg overflow-hidden mb-4 bg-yellow-100">
+                      {paket.foto1 ? (
+                        <img 
+                          src={paket.foto1} 
+                          alt={paket.nama_paket}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-[#C8796B] flex items-center justify-center">
+                          <ChefHat className="w-16 h-16 text-white/50" />
+                        </div>
+                      )}
+                      
+                      {/* Portion badge inside photo */}
+                      <div className="absolute top-2 left-2 bg-[#85CDFD] border-2 border-black font-bold px-2.5 py-1 text-xs text-black uppercase shadow-comic-sm">
                         {paket.jenis_enum}
-                      </Badge>
-                    </div>
-                  </div>
+                      </div>
 
-                  {/* Content */}
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge variant="outline" className="text-xs border-terracotta-500 text-terracotta-600">
+                      {/* Category tag */}
+                      <div className="absolute bottom-2 right-2 bg-yellow-400 border-2 border-black font-bold px-2.5 py-1 text-xs text-black uppercase shadow-comic-sm">
                         {paket.kategori_enum}
-                      </Badge>
-                      <div className="flex items-center gap-1 text-yellow-500">
-                        <Star className="w-3 h-3 fill-current" />
-                        <span className="text-xs font-medium">4.9</span>
                       </div>
                     </div>
 
-                    <h3 className="font-display text-xl font-bold text-charcoal-900 dark:text-cream-100 mb-2 line-clamp-1">
+                    <h3 className="font-display text-2xl group-hover:text-red-500 transition-colors line-clamp-1 mb-2">
                       {paket.nama_paket}
                     </h3>
 
-                    <p className="text-sm text-charcoal-900/60 dark:text-cream-100/60 mb-4 line-clamp-2">
-                      {paket.deskripsi || "Paket catering premium dengan cita rasa nusantara yang autentik."}
+                    <p className="text-sm font-semibold text-black/75 line-clamp-3 mb-4">
+                      {paket.deskripsi || "Paket catering spesial dikerjakan oleh chef ahli berpengalaman dengan cita rasa bintang lima."}
                     </p>
 
-                    <div className="flex items-center gap-4 mb-4 text-sm text-gray-600 dark:text-gray-400">
-                      <div className="flex items-center gap-1">
-                        <Users className="w-4 h-4 text-terracotta-500" />
-                        <span>{paket.jumlah_pax} porsi</span>
-                      </div>
+                    <div className="flex items-center gap-2 text-sm font-bold bg-[#FAF6EE] p-2 border-2 border-black rounded mb-2">
+                      <Users className="w-4 h-4 text-red-500" />
+                      <span>Porsi minimum: {paket.jumlah_pax} Pax</span>
                     </div>
+                  </div>
 
-                    <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
+                  <div className="p-4 pt-0">
+                    <div className="flex items-center justify-between border-t-2 border-black pt-4 mt-2">
                       <div>
-                        <span className="text-xs text-gray-500 dark:text-gray-400 block">Harga mulai</span>
-                        <span className="font-display text-2xl font-bold text-primary-600 dark:text-primary-400">
+                        <span className="text-[10px] uppercase font-bold text-black/50 block">Harga Mulai</span>
+                        <span className="font-display text-xl text-[#2D5A4A] dark:text-[#2D5A4A]">
                           Rp {paket.harga_paket.toLocaleString("id-ID")}
                         </span>
                       </div>
-                      <Button 
-                        size="sm"
-                        asChild
-                        className="bg-primary-500 hover:bg-primary-600 text-white"
+                      <Link 
+                        href={`/paket/${paket.id}`}
+                        className="comic-btn-primary px-4 py-2 text-xs flex items-center gap-1.5"
                       >
-                        <Link href={`/paket/${paket.id}`}>
-                          Pesan
-                          <ArrowRight className="w-4 h-4 ml-1" />
-                        </Link>
-                      </Button>
+                        Pesan
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
                   </div>
                 </motion.div>
@@ -305,85 +305,122 @@ export default function HomePage() {
           )}
 
           {/* View All Button */}
-          {!loading && pakets.length > 0 && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-center mt-12"
-            >
-              <Button 
-                size="lg"
-                variant="outline"
-                asChild
-                className="border-2 border-primary-500 text-primary-600 hover:bg-primary-500 hover:text-white"
+          {!loading && pakets.length > 6 && (
+            <div className="text-center mt-12">
+              <Link 
+                href="/menu" 
+                className="inline-block comic-btn-outline px-8 py-3 text-base"
               >
-                <Link href="/menu">
-                  Lihat Semua Paket
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-              </Button>
-            </motion.div>
+                Lihat Seluruh Menu ({pakets.length})
+              </Link>
+            </div>
           )}
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 md:py-32 bg-white dark:bg-charcoal-800">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-charcoal-900 dark:text-cream-100 mb-4">
-              Mengapa Memilih Kami?
-            </h2>
-            <p className="text-lg text-charcoal-900/70 dark:text-cream-100/70 max-w-2xl mx-auto">
-              Kami berkomitmen memberikan pengalaman kuliner terbaik untuk setiap acara Anda
-            </p>
-          </motion.div>
+      {/* Features Strip */}
+      <section className="py-20 border-b-4 border-black bg-yellow-100/30">
+        <div className="container mx-auto px-4 max-w-7xl">
+          <div className="text-center mb-16 space-y-2">
+            <h2 className="font-display text-4xl sm:text-5xl">MENGAPA HARUS KAMI?</h2>
+            <p className="text-base font-semibold text-black/60">3 jurus utama kami untuk kepuasan kuliner Anda!</p>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                title: "Bahan Berkualitas",
-                description: "Hanya menggunakan bahan segar pilihan dari supplier terpercaya",
                 icon: "🥗",
+                color: "bg-red-400",
+                title: "BAHAN SUPER SEGAR!",
+                desc: "Kami hanya memakai bahan segar berkualitas terbaik langsung dari petani dan peternak terpilih.",
               },
               {
-                title: "Chef Profesional",
-                description: "Tim chef berpengalaman dengan keahlian memasak tradisional & modern",
                 icon: "👨‍🍳",
+                color: "bg-yellow-400",
+                title: "CHEF SAKTI KAMI!",
+                desc: "Diproses oleh tim chef profesional dengan pengalaman tahunan menyajikan ribuan menu lezat.",
               },
               {
-                title: "Harga Transparan",
-                description: "Tidak ada biaya tersembunyi, harga sesuai dengan kualitas",
                 icon: "💰",
+                color: "bg-[#85CDFD]",
+                title: "HARGA JUJUR!",
+                desc: "Tidak ada biaya tersembunyi. Semuanya transparan dan harga sesuai dengan kualitas terbaik.",
               },
-            ].map((feature, index) => (
+            ].map((feature, idx) => (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                key={idx}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
-                className="p-8 rounded-2xl bg-cream-100 dark:bg-charcoal-900 border border-cream-200 dark:border-charcoal-700 hover:border-terracotta-500/50 transition-colors"
+                transition={{ delay: idx * 0.1 }}
+                className="comic-card p-6 bg-white relative overflow-hidden flex flex-col justify-between"
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="font-display text-xl font-bold text-charcoal-900 dark:text-cream-100 mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-charcoal-900/70 dark:text-cream-100/70">
-                  {feature.description}
-                </p>
+                <div className="absolute inset-0 bg-halftone pointer-events-none opacity-[0.05]" />
+                <div className="space-y-4">
+                  <div className={`w-16 h-16 rounded-xl border-3 border-black flex items-center justify-center text-4xl ${feature.color} shadow-comic-sm rotate-3`}>
+                    {feature.icon}
+                  </div>
+                  <h3 className="font-display text-xl">{feature.title}</h3>
+                  <p className="text-sm font-semibold text-black/70 leading-relaxed">
+                    {feature.desc}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Contact Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="comic-card p-8 bg-[#FAF6EE] relative overflow-hidden">
+            <div className="absolute inset-0 bg-halftone pointer-events-none opacity-[0.06]" />
+            <div className="grid md:grid-cols-2 gap-8 items-center z-10 relative">
+              <div className="space-y-6">
+                <div className="inline-block bg-red-500 text-white font-bold px-3 py-1 border-2 border-black rounded rotate-1">
+                  HUBUNGI KAMI
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl">ADA PERTANYAAN?</h2>
+                <p className="text-sm font-semibold text-black/75">
+                  Tim layanan eMAKAN siap membantu mengatur pemesanan catering terbaik untuk acara berhargamu! Hubungi kami kapan saja.
+                </p>
+                <div className="space-y-3 font-semibold text-sm">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-5 h-5 text-red-500" />
+                    <span>Jl. Catering No. 123, Jakarta</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="w-5 h-5 text-[#2D5A4A]" />
+                    <span>+62 812-3456-7890</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-[#85CDFD]" />
+                    <span>hello@emakan.app</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Speech bubble contact box */}
+              <div className="border-3 border-black bg-white rounded-xl p-6 shadow-comic flex flex-col items-center justify-center text-center py-10 relative rotate-1">
+                <div className="text-5xl mb-4 animate-bounce">💬</div>
+                <h3 className="font-display text-xl mb-2">TANYA VIA WHATSAPP</h3>
+                <p className="text-xs font-semibold text-black/60 mb-6">Konsultasi menu gratis dengan Customer Support kami!</p>
+                <a 
+                  href="https://wa.me/6281234567890" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="comic-btn-primary px-6 py-2.5 text-sm inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Chat Sekarang
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
     </div>
   )
 }

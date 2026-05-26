@@ -42,21 +42,21 @@ const FacebookIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal-900 text-cream-100 py-12 md:py-16">
+    <footer className="bg-black text-white border-t-4 border-black py-12 md:py-16">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
           {/* Brand */}
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-terracotta-500 rounded-full flex items-center justify-center">
-                <ShoppingBag className="w-5 h-5 text-cream-100" />
+              <div className="w-9 h-9 bg-[#FED766] border-2 border-black rounded-lg flex items-center justify-center shadow-comic-sm">
+                <ShoppingBag className="w-5 h-5 text-black" />
               </div>
-              <span className="font-display text-2xl font-bold">
-                Catering<span className="text-terracotta-500">.</span>
+              <span className="font-display text-2xl font-bold text-white border-2 border-white bg-transparent px-2 py-0.5 rounded shadow-comic-sm rotate-[-2deg] inline-block">
+                eMAKAN
               </span>
             </Link>
-            <p className="text-sm text-cream-100/70 tracking-wide">
-              Penyedia catering premium untuk momen spesial Anda dengan cita rasa autentik dan pelayanan terbaik.
+            <p className="text-sm text-white/70 tracking-wide">
+              Penyedia catering online premium bergaya komik yang seru, lezat, dan terpercaya untuk momen berharga Anda.
             </p>
           </div>
 

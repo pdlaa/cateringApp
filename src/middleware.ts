@@ -46,17 +46,17 @@ export async function middleware(request: NextRequest) {
 
   // Jika sudah login, redirect berdasarkan role
   if (user && request.nextUrl.pathname === '/') {
-    // Ambil role dari metadata atau database
+    // Ambil role dari database menggunakan email yang unik
     const { data: userData } = await supabase
       .from('users')
       .select('level')
-      .eq('id', user.id)
+      .eq('email', user.email!)
       .single()
 
     const { data: pelangganData } = await supabase
       .from('pelanggans')
       .select('id')
-      .eq('id', user.id)
+      .eq('email', user.email!)
       .single()
 
     if (userData?.level === 'admin') {

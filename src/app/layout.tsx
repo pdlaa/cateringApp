@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Inter, Playfair_Display, Geist } from "next/font/google"
+import { Lilita_One, Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "sonner"
 import { SmoothScroll } from "@/components/layout/smooth-scroll"
@@ -8,23 +8,22 @@ import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import RootLayoutClient from "@/components/layout/root-layout-client"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const inter = Inter({ 
+const lilita = Lilita_One({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-lilita",
   display: "swap",
 })
 
-const playfair = Playfair_Display({ 
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-jakarta",
   display: "swap",
 })
 
 export const metadata: Metadata = {
-  title: "Catering App - Premium Culinary Experience",
-  description: "Pesan catering premium untuk momen spesial Anda",
+  title: "eMAKAN - Comic Style Online Catering",
+  description: "Pesan catering online premium bergaya komik untuk momen spesial Anda",
 }
 
 export default function RootLayout({
@@ -33,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" suppressHydrationWarning className={cn(inter.variable, playfair.variable, "font-sans", geist.variable)}>
+    <html lang="id" suppressHydrationWarning className={cn(plusJakarta.variable, lilita.variable, "font-sans")}>
       <body className="antialiased min-h-screen bg-cream-100 dark:bg-charcoal-900">
         <SmoothScroll>
           <RootLayoutClient>

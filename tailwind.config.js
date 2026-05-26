@@ -52,10 +52,16 @@ module.exports = {
         foreground: "hsl(var(--foreground))",
       },
       fontFamily: {
-        // Display/Heading - Serif modern
-        display: ['var(--font-playfair)', 'serif'],
-        // Body - Sans-serif bersih
-        sans: ['var(--font-inter)', 'sans-serif'],
+        // Display/Heading - Comic style Lilita One
+        display: ['var(--font-lilita)', 'sans-serif'],
+        // Body - Plus Jakarta Sans
+        sans: ['var(--font-jakarta)', 'sans-serif'],
+      },
+      boxShadow: {
+        'comic-sm': '2px 2px 0px 0px #000000',
+        'comic': '4px 4px 0px 0px #000000',
+        'comic-lg': '8px 8px 0px 0px #000000',
+        'comic-hover': '6px 6px 0px 0px #000000',
       },
       fontSize: {
         // Dynamic typography scale

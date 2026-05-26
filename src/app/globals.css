@@ -107,7 +107,7 @@ html.lenis {
   }
   
   .text-gradient {
-    @apply bg-gradient-to-r from-primary-500 via-terracotta-500 to-gold-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#2D5A4A] via-[#C8796B] to-[#B89A6A] bg-clip-text text-transparent;
   }
   
   .hover-lift {
@@ -116,6 +116,47 @@ html.lenis {
   
   .hover-scale {
     @apply transition-transform duration-500 ease-smooth hover:scale-105;
+  }
+
+  /* Neo-brutalist / Comic Book Theme */
+  .comic-card {
+    @apply bg-white dark:bg-charcoal-800 border-[3px] border-black dark:border-white rounded-xl shadow-comic transition-all duration-150;
+  }
+  
+  .comic-card-hover {
+    @apply hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-comic-hover active:translate-x-[2px] active:translate-y-[2px] active:shadow-comic-sm;
+  }
+
+  .comic-btn {
+    @apply border-[3px] border-black dark:border-white rounded-lg shadow-comic-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-100 font-bold uppercase tracking-wider select-none text-center;
+  }
+
+  .comic-btn-primary {
+    @apply comic-btn bg-[#FED766] text-black hover:bg-[#ffe394] dark:bg-[#FED766] dark:text-black;
+  }
+
+  .comic-btn-secondary {
+    @apply comic-btn bg-[#85CDFD] text-black hover:bg-[#abdbff] dark:bg-[#85CDFD] dark:text-black;
+  }
+
+  .comic-btn-terracotta {
+    @apply comic-btn bg-[#C8796B] text-white hover:bg-[#b8695b] dark:bg-[#C8796B] dark:text-white;
+  }
+
+  .comic-btn-outline {
+    @apply comic-btn bg-white dark:bg-charcoal-800 border-[3px] border-black hover:bg-black/5 text-black dark:text-white dark:border-white dark:hover:bg-white/10;
+  }
+
+  .bg-halftone {
+    background-color: transparent;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+  }
+
+  .bg-halftone-white {
+    background-color: transparent;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
   }
 }
 

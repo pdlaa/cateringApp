@@ -32,14 +32,14 @@ export default async function AdminLayout({
   const userName = userData.name || "Admin"
 
   return (
-    <div className="flex min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="flex min-h-screen bg-[#FAF6EE] text-black">
       <AdminSidebar userLevel={userLevel} />
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col border-l-[3px] border-black min-h-screen">
         <AdminHeader userName={userName} userLevel={userLevel} />
-        <main className="flex-1 p-6 overflow-auto">
+        <main className="flex-1 p-6 sm:p-8 overflow-auto">
           {children}
         </main>
       </div>
     </div>
   )
-}
+}
