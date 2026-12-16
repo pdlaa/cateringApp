@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Supabase Configuration
+
+Create a `.env.local` file in the project root using `.env.example` as a template. Set
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from your Supabase
+project's API settings, then restart the development server.
+
+Use the anon/publishable key only; never put a `service_role` or secret key in
+`NEXT_PUBLIC_` variables.
+
 ## Getting Started
 
 First, run the development server:
